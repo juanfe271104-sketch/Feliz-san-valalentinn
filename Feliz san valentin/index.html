@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz San Valentín 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:radial-gradient(circle at bottom,#120018,black 70%);
+overflow:hidden;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+#app{
+width:100%;
+max-width:430px;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+position:relative;
+}
+
+/* ⭐ ESTRELLAS */
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.2}
+to{opacity:1}
+}
+
+/* 📸 COLLAGE POLAROID GRANDE */
+
+.collage-bg{
+position:absolute;
+width:360px;
+height:420px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+opacity:.45;
+z-index:-1;
+animation:rotar 60s linear infinite;
+}
+
+.polaroid{
+background:white;
+padding:10px 10px 26px 10px;
+border-radius:6px;
+box-shadow:0 8px 18px rgba(0,0,0,.6);
+transform:rotate(var(--r));
+}
+
+.polaroid img{
+width:100%;
+height:150px;
+object-fit:cover;
+display:block;
+}
+
+@keyframes rotar{
+from{transform:rotate(0deg) scale(1);}
+to{transform:rotate(360deg) scale(1.06);}
+}
+
+/* BOTON */
+
+#boton{
+padding:20px 34px;
+font-size:22px;
+border:none;
+border-radius:50px;
+background:#ff4da6;
+color:white;
+box-shadow:0 0 25px #ff4da6;
+animation:latido 1.4s infinite;
+}
+
+@keyframes latido{
+50%{transform:scale(1.12);}
+}
+
+/* CUENTA */
+
+#count{display:none;text-align:center;}
+
+#num{
+font-size:84px;
+color:#ff66b3;
+text-shadow:0 0 20px #ff66b3;
+}
+
+#valentin{
+font-family:'Great Vibes', cursive;
+font-size:42px;
+color:#ffd1ea;
+}
+
+/* ESCENA */
+
+#escena{
+display:none;
+animation:entrada 2s ease-out forwards;
+}
+
+@keyframes entrada{
+from{opacity:0; transform:scale(.7); filter:blur(10px);}
+to{opacity:1; transform:scale(1); filter:blur(0);}
+}
+
+/* RAMO */
+
+.ramo{
+position:relative;
+width:280px;
+height:420px;
+}
+
+.tallo{
+position:absolute;
+bottom:0;
+left:50%;
+width:12px;
+height:260px;
+background:#2e7d32;
+border-radius:8px;
+transform-origin:bottom;
+}
+
+.t1{transform:rotate(-10deg);}
+.t2{transform:rotate(-5deg);}
+.t3{transform:rotate(0deg);}
+.t4{transform:rotate(5deg);}
+.t5{transform:rotate(10deg);}
+
+.flor{
+position:absolute;
+width:130px;
+height:130px;
+animation:viva 5s ease-in-out infinite;
+}
+
+@keyframes viva{50%{transform:scale(1.08)}}
+
+.fp{
+position:absolute;
+width:64px;
+height:64px;
+background:#ff66b3;
+border-radius:50%;
+box-shadow:0 0 15px #ff1493;
+}
+
+.fc{
+position:absolute;
+width:38px;
+height:38px;
+background:#ffe066;
+border-radius:50%;
+top:46px;
+left:46px;
+}
+
+.fp:nth-child(1){top:0; left:32px;}
+.fp:nth-child(2){top:32px; left:0;}
+.fp:nth-child(3){top:32px; left:64px;}
+.fp:nth-child(4){top:64px; left:32px;}
+.fp:nth-child(5){top:18px; left:18px;}
+.fp:nth-child(6){top:18px; left:46px;}
+
+.f1{bottom:250px; left:0;}
+.f2{bottom:270px; left:50px;}
+.f3{bottom:290px; left:100px;}
+.f4{bottom:270px; left:150px;}
+.f5{bottom:250px; left:200px;}
+
+.mono{
+position:absolute;
+bottom:55px;
+left:50%;
+transform:translateX(-50%);
+width:110px;
+height:42px;
+background:#ff4da6;
+border-radius:30px;
+box-shadow:0 0 20px #ff4da6;
+}
+
+.mensaje{
+position:absolute;
+bottom:-30px;
+width:100%;
+text-align:center;
+font-family:'Great Vibes', cursive;
+font-size:52px;
+color:#ffd1ea;
+text-shadow:0 0 25px #ff4da6;
+animation:latido 2s infinite;
+}
+
+/* PETALOS */
+
+.petalo{
+position:fixed;
+width:14px;
+height:14px;
+background:#ff66b3;
+border-radius:50%;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+from{transform:translateY(-10vh)}
+to{transform:translateY(110vh)}
+}
+
+/* FUEGOS */
+
+.fuego{
+position:fixed;
+width:8px;
+height:8px;
+border-radius:50%;
+animation:boom 1.2s ease-out forwards;
+box-shadow:0 0 10px white;
+}
+
+@keyframes boom{
+to{
+transform:translate(var(--x),var(--y)) scale(1.6);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<!-- COLLAGE POLAROID -->
+<div class="collage-bg">
+<div class="polaroid" style="--r:-8deg"><img src="foto1.jpg"></div>
+<div class="polaroid" style="--r:6deg"><img src="foto2.jpg"></div>
+<div class="polaroid" style="--r:4deg"><img src="foto3.jpg"></div>
+<div class="polaroid" style="--r:-6deg"><img src="foto4.jpg"></div>
+<div class="polaroid" style="--r:9deg"><img src="foto5.jpg"></div>
+</div>
+
+<button id="boton" onclick="iniciar()">💗 Ábreme 💗</button>
+
+<div id="count">
+<div id="num">3</div>
+<div id="valentin">Feliz San Valentín</div>
+</div>
+
+<div id="escena">
+<div class="ramo">
+<div class="tallo t1"></div>
+<div class="tallo t2"></div>
+<div class="tallo t3"></div>
+<div class="tallo t4"></div>
+<div class="tallo t5"></div>
+
+<div class="flor f1"><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fc"></div></div>
+<div class="flor f2"><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fc"></div></div>
+<div class="flor f3"><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fc"></div></div>
+<div class="flor f4"><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fc"></div></div>
+<div class="flor f5"><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fp"></div><div class="fc"></div></div>
+
+<div class="mono"></div>
+<div class="mensaje">Te amo Nataly</div>
+</div>
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* estrellas */
+for(let i=0;i<90;i++){
+let s=document.createElement("div");
+s.className="star";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+document.body.appendChild(s);
+}
+
+function iniciar(){
+boton.style.display="none";
+count.style.display="block";
+musica.play();
+
+let n=3;
+num.innerText=n;
+
+let t=setInterval(()=>{
+n--;
+if(n===0){
+clearInterval(t);
+count.style.display="none";
+mostrar();
+}else{
+num.innerText=n;
+}
+},1000);
+}
+
+function mostrar(){
+escena.style.display="block";
+
+for(let i=0;i<50;i++){
+let p=document.createElement("div");
+p.className="petalo";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(5+Math.random()*4)+"s";
+document.body.appendChild(p);
+}
+
+setInterval(fuegos,1500);
+}
+
+function fuegos(){
+let cx=Math.random()*100;
+let cy=Math.random()*60;
+
+for(let i=0;i<60;i++){
+let f=document.createElement("div");
+f.className="fuego";
+f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+f.style.left=cx+"vw";
+f.style.top=cy+"vh";
+
+let ang=Math.random()*Math.PI*2;
+let dist=90+Math.random()*120;
+
+f.style.setProperty("--x",Math.cos(ang)*dist+"px");
+f.style.setProperty("--y",Math.sin(ang)*dist+"px");
+
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1200);
+}
+}
+</script>
+
+</body>
+</html>
